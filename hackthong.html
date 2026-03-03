@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      let listStudent = [
+        {
+          id: 1,
+          Name: "Nguyễn Văn A",
+          math: 7,
+          Literature: 9,
+          English: 10,
+          GPA: 8.67,
+        },
+        {
+          id: 2,
+          Name: "Lê Thị B",
+          math: 10,
+          Literature: 6,
+          English: 9,
+          GPA: 8.33,
+        },
+        {
+          id: 3,
+          Name: "Lò Mai C",
+          math: 7,
+          Literature: 6,
+          English: 4,
+          GPA: 5.67,
+        },
+        {
+          id: 4,
+          Name: "Nùng Thị D",
+          math: 8,
+          Literature: 5,
+          English: 7,
+          GPA: 6.67,
+        },
+      ];
+
+      const addStudent = () => {
+        let id = Number(prompt("Nhập id cần thêm"));
+        let findID = listStudent.find((student) => student.id === id);
+
+        if (findID) {
+          alert("ID đã tồn tại, vui lòng chọn ID khác.");
+          return;
+        }
+
+        let math = Number(prompt("Mời nhập điểm Math"));
+        if (isNaN(math) || math < 0 || math > 10) {
+          alert("Điểm các môn phải là số từ 0 đến 10.");
+          return;
+        }
+
+        let Literature = Number(prompt("Mời nhập điểm Literature"));
+        if (isNaN(Literature) || Literature < 0 || Literature > 10) {
+          alert("Điểm các môn phải là số từ 0 đến 10.");
+          return;
+        }
+
+        let English = Number(prompt("Mời nhập điểm English"));
+        if (isNaN(English) || English < 0 || English > 10) {
+          alert("Điểm các môn phải là số từ 0 đến 10.");
+          return;
+        }
+
+        let name = prompt("Mời nhập tên:");
+        if (!name || name.trim() === "") {
+          alert("Tên sinh viên không được để trống.");
+          return;
+        }
+
+        let GPA = ((math + Literature + English) / 3).toFixed(2);
+
+        let newStudent = {
+          id: id,
+          Name: name.trim(),
+          math: math,
+          Literature: Literature,
+          English: English,
+          GPA: Number(GPA),
+        };
+
+        listStudent.push(newStudent);
+        alert(`Đã thêm sinh viên: ${newStudent.Name}`);
+        console.log("Danh sách sinh viên:", listStudent);
+      };
+      const updatStudent = () => {
+        let id = Number(prompt("nhập id"));
+        let findID = listStudent.find((student) => student.id === id);
+        if (!findID) {
+          alert("Mã sinh viên không tồn tại! ");
+          return;
+        }
+
+        let math = Number(prompt("Mời nhập điểm Math"));
+        if (isNaN(math) || math < 0 || math > 10) {
+          alert("Điểm các môn phải là số từ 0 đến 10.");
+          return;
+        }
+
+        let Literature = Number(prompt("Mời nhập điểm Literature"));
+        if (isNaN(Literature) || Literature < 0 || Literature > 10) {
+          alert("Điểm các môn phải là số từ 0 đến 10.");
+          return;
+        }
+
+        let English = Number(prompt("Mời nhập điểm English"));
+        if (isNaN(English) || English < 0 || English > 10) {
+          alert("Điểm các môn phải là số từ 0 đến 10.");
+          return;
+        }
+
+        let name = prompt("Mời nhập tên:");
+        if (!name || name.trim() === "") {
+          alert("Tên sinh viên không được để trống.");
+          return;
+        }
+
+        let GPA = ((math + Literature + English) / 3).toFixed(2);
+      };
+
+
+
+      const  averageStdent=()=>{
+        let total_scoreStudent=listStudent.reduce((sum,scores)=>{
+            return sum+scores;
+        },0)
+
+
+        let averageTotal= total_scoreStudent / listStudent.length;
+        alert("điểm trung bình cả lớp là",averageTotal);
+        
+    }
+      let choice;
+      do {
+        choice = +prompt(`
+                   1.hiển thị dữ liêu
+                   2.Thêm sinh viên
+                   3.Xóa sinh viên
+                   4.Sửa sinh viên
+                   5.cập nhật thông tin sinh viên
+                   6.tìm sinh viên
+                   7.Phân loại sinh viên
+                   8.Tính điểm trung bình của cả lớp
+                   9.Sắp xếp sinh viên theo điểm trung bình
+                   10.Tìm kiếm sinh viên theo khoảng điểm
+                   11.thoát
+                   `);
+        switch (choice) {
+          case 1:
+            let total = 0;
+            for (let i = 0; i < listStudent.length; i++) {
+              console.log("Danh sách sinh viên là", listStudent[i]);
+            }
+
+            break;
+          case 2:
+            addStudent();
+            break;
+          case 3:
+            deleteSudent();
+            break;
+          case 4:
+            break;
+
+          case 5:
+            updatStudent();
+            break;
+          case 6:
+            break;
+          case 7:
+            break;
+          case 8:
+            averageStdent();
+            break;
+          case 9:
+            break;
+          case 10:
+            break;
+          case 11:
+            alert("thoát khỏi chương trình");
+            break;
+
+          default:
+            alert("lựa chọn không hợp lệ ! Yêu cầu nhập lai !!");
+            break;
+        }
+      } while (choice != 10);
+    </script>
+  </body>
+</html>
